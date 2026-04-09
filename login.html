@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking - Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body class="login-body">
+
+    <div class="login-card">
+        <h2 class="mb-4">Smart Parking Login</h2>
+        
+        <div class="form-group">
+            <input type="text" id="username" class="form-control" placeholder="Username">
+        </div>
+        
+        <div class="form-group">
+            <input type="password" id="password" class="form-control" placeholder="Password">
+        </div>
+        
+        <button type="button" onclick="login()" class="btn-login" style="border: none; width: 100%; cursor: pointer;">
+            Login
+        </button>
+        
+        <p id="error" style="color: #ef4444; margin-top: 15px; font-size: 0.8rem; display: none;">
+            Invalid username. Please try 'admin' or 'staff'.
+        </p>
+    </div>
+
+    <script>
+        function login() {
+            // 1. Get the value from the username box
+            var user = document.getElementById("username").value.toLowerCase().trim();
+
+            // 2. Decide where to go based on the name
+            if (user === "admin") {
+                window.location.href = "admindashboard.html";
+            } 
+            else if (user === "staff") {
+                window.location.href = "staff-dashboard.html";
+            } 
+            else {
+                // Show error if name doesn't match
+                document.getElementById("error").style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
